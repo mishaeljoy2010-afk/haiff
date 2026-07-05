@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Access Granted</title>
+
+<style>
+body{
+margin:0;
+background:#090909;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:Georgia,serif;
+color:white;
+overflow:hidden;
+}
+
+.box{
+text-align:center;
+width:80%;
+max-width:700px;
+}
+
+h1{
+color:#d4af37;
+font-size:55px;
+margin-bottom:30px;
+text-shadow:0 0 10px gold;
+}
+
+#line{
+font-size:26px;
+min-height:40px;
+margin:20px 0;
+}
+
+#progress{
+width:100%;
+height:18px;
+background:#222;
+border-radius:20px;
+overflow:hidden;
+margin:35px 0;
+}
+
+#bar{
+height:100%;
+width:0%;
+background:#d4af37;
+transition:width .2s;
+}
+
+#final{
+display:none;
+}
+
+button{
+padding:16px 40px;
+font-size:20px;
+border:none;
+border-radius:35px;
+background:#d4af37;
+cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>Friendship Verification</h1>
+
+<div id="line">Initializing...</div>
+
+<div id="progress">
+<div id="bar"></div>
+</div>
+
+<div id="final">
+<h2>✨ ACCESS GRANTED ✨</h2>
+
+<p>
+Trust Level: 100%<br>
+Best Friend Status: VERIFIED<br><br>
+
+Ready to begin our story?
+</p>
+
+<button onclick="window.open('YOUR_MAGAZINE_LINK','_blank')">
+Begin Our Story →
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const lines=[
+"Scanning memories...",
+"Checking inside jokes...",
+"Verifying friendship...",
+"Loading laughter...",
+"Collecting unforgettable moments..."
+];
+
+let i=0;
+let width=0;
+
+const line=document.getElementById("line");
+const bar=document.getElementById("bar");
+
+const timer=setInterval(()=>{
+
+line.innerHTML=lines[i];
+
+width+=20;
+
+bar.style.width=width+"%";
+
+i++;
+
+if(i==5){
+
+clearInterval(timer);
+
+setTimeout(()=>{
+
+document.getElementById("final").style.display="block";
+
+line.innerHTML="Verification Complete";
+
+},700);
+
+}
+
+},1200);
+
+</script>
+
+</body>
+</html><script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+<script>
+confetti({
+  particleCount: 250,
+  spread: 180,
+  origin: { y: 0.3 },
+  colors: ['#d4af37','#FFD700','#FFF8DC']
+});
+</script>
